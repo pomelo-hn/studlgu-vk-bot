@@ -54,7 +54,13 @@ class StandardKeyboardTest {
         Keyboard keyboard = StandardKeyboard.createkeyboard(false);
 
         assertThat(payloads(keyboard))
-                .contains("{\"command\": \"create_appeal\"}");
+                .contains(
+                        "{\"command\": \"create_appeal\"}",
+                        "{\"command\": \"canteen_text\"}"
+                );
+
+        assertThat(labels(keyboard))
+                .contains("Получить меню");
     }
 
     @Test
@@ -68,7 +74,7 @@ class StandardKeyboardTest {
                 .contains("{\"command\": \"admin_panel\"}")
                 .doesNotContain(
                         "{\"command\": \"appeals\"}",
-                        "{\"command\": \"upload_menu\"}",
+                        "{\"command\": \"canteen_text_edit\"}",
                         "{\"command\": \"add_event\"}",
                         "{\"command\": \"delete_event\"}",
                         "{\"command\": \"add_motivation\"}"
@@ -81,7 +87,7 @@ class StandardKeyboardTest {
 
         assertThat(payloads(keyboard))
                 .contains(
-                        "{\"command\": \"upload_menu\"}",
+                        "{\"command\": \"canteen_text_edit\"}",
                         "{\"command\": \"add_event\"}",
                         "{\"command\": \"delete_event\"}",
                         "{\"command\": \"appeals\"}",
@@ -90,7 +96,10 @@ class StandardKeyboardTest {
                 );
 
         assertThat(labels(keyboard))
-                .contains("⬅️ Обычное меню");
+                .contains(
+                        "Прописать меню",
+                        "⬅️ Обычное меню"
+                );
     }
 
     @Test

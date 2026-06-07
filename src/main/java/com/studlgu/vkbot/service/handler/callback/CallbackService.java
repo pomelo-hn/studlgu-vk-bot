@@ -50,6 +50,7 @@ public class CallbackService {
                 if (state.isPresent()) {
                     return switch (state.get()) {
                         case AWAITING_PHOTO -> "upload_photo";
+                        case AWAITING_CANTEEN_TEXT -> "canteen_text_input";
                         case AWAITING_MOTIVATION_TEXT -> "motivation_input";
                         case AWAITING_ADD_EVENT,
                              AWAITING_EVENT_TITLE,

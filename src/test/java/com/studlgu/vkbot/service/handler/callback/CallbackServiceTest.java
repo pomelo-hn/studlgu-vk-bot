@@ -126,6 +126,19 @@ class CallbackServiceTest {
         assertThat(callbackService.defineType(request)).isEqualTo("motivation_input");
     }
 
+    @Test
+    void defineTypeRoutesCanteenTextStateToCanteenTextInput() {
+        UserStateCache userStateCache = new UserStateCache();
+        CallbackService callbackService = new CallbackService(mock(ApplicationContext.class), userStateCache);
+        long userId = 123L;
+        userStateCache.setState(userId, UserState.AWAITING_CANTEEN_TEXT);
+
+        CallbackRequest request = messageNewRequest(userId, null);
+        request.getObject().getMessage().setText("Суп");
+
+        assertThat(callbackService.defineType(request)).isEqualTo("canteen_text_input");
+    }
+
     private CallbackRequest messageNewRequest(long userId, String command) {
         CallbackMessage message = new CallbackMessage();
         message.setFromId(userId);
