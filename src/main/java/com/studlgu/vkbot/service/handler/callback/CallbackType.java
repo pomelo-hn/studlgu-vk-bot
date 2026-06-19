@@ -13,6 +13,7 @@ public enum CallbackType {
     MESSAGE_EVENT("message_event", "messageEventHandler"),
     MESSAGE_REPLY("message_reply", "messageReplyHandler"),
     UPLOAD_PHOTO("upload_photo", "uploadPhotoHandler"),
+    CANTEEN_TEXT_INPUT("canteen_text_input", "canteenTextInputHandler"),
     ADD_EVENT_INPUT("add_event_input", "addEventInputHandler"),
     MOTIVATION_INPUT("motivation_input", "motivationInputHandler"),
     APPEAL_INPUT("appeal_input", "appealInputHandler"),

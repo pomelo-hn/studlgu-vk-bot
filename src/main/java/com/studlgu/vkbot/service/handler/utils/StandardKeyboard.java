@@ -39,6 +39,10 @@ public class StandardKeyboard {
                 btn("Обращение", "create_appeal")
         ));
 
+        rows.add(List.of(
+                btn("Получить меню", "canteen_text")
+        ));
+
         if (!Boolean.FALSE.equals(isUserHasEditorRights)) {
             rows.add(List.of(
                     btn("Админ панель", "admin_panel")
@@ -51,6 +55,7 @@ public class StandardKeyboard {
     public static Keyboard createAdminKeyboard() {
         return new Keyboard()
                 .setButtons(List.of(
+                        List.of(btn("Прописать меню", "canteen_text_edit")),
                         List.of(
                                 btn("➕ Добавить событие", "add_event"),
                                 btn("🗑 Удалить событие", "delete_event")
